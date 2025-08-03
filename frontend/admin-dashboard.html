@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nursewell - Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a href="/" class="logo">Nursewell</a>
+  <button onclick="logoutAdmin()">Logout</button>
+</header>
+
+<main>
+  <h2>Admin Dashboard</h2>
+
+  <section>
+    <h3>Job Categories</h3>
+    <input type="text" id="newCategory" placeholder="New Job Category">
+    <button onclick="addJobCategory()">Add Category</button>
+    <ul id="categoryList"></ul>
+  </section>
+
+  <section>
+    <h3>Minimum Pay Rate (£/hr)</h3>
+    <input type="number" id="minRate" placeholder="Enter minimum rate">
+    <button onclick="updateMinRate()">Update</button>
+    <p id="currentMinRate"></p>
+  </section>
+
+  <section>
+    <h3>Terms & Contracts</h3>
+    <textarea id="clientTerms" placeholder="Client Terms"></textarea>
+    <textarea id="staffTerms" placeholder="Staff Terms"></textarea>
+    <button onclick="updateTerms()">Save Terms</button>
+  </section>
+
+  <section>
+    <h3>Social Media Links</h3>
+    <input type="url" id="facebookLink" placeholder="Facebook URL">
+    <input type="url" id="xLink" placeholder="X/Twitter URL">
+    <input type="url" id="tiktokLink" placeholder="TikTok URL">
+    <input type="url" id="whatsappLink" placeholder="WhatsApp URL">
+    <button onclick="updateSocialLinks()">Update Links</button>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2025 Nursewell. Admin Panel.</p>
+</footer>
+
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nursewell - Healthcare Staffing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js" defer></script>
+  <script src="auth.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo" onclick="return goHome()">Nursewell</a>
+      <div class="auth-buttons">
+        <button onclick="showLoginModal()">Login</button>
+        <div class="dropdown">
+          <button class="dropbtn">Register</button>
+          <div class="dropdown-content">
+            <a href="#" onclick="showRegisterModal('client')">Client</a>
+            <a href="#" onclick="showRegisterModal('staff')">Staff</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Current Vacancies</h1>
+    <div class="search-bar">
+      <input type="text" id="jobSearch" placeholder="Search jobs by location, type, or specialty">
+      <select id="jobTypeFilter">
+        <option value="">All Types</option>
+        <option value="temporary">Temporary</option>
+        <option value="permanent">Permanent</option>
+      </select>
+      <button onclick="searchJobs()">Search</button>
+    </div>
+  </section>
+
+  <main id="jobListings" class="job-listings"></main>
+
+  <footer>
+    <p>&copy; 2025 Nursewell Ltd. All Rights Reserved.</p>
+    <div class="social-links" id="socialLinks"></div>
+  </footer>
+</body>
+</html>

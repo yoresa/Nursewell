@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nursewell Authentication</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <a href="/" class="logo">Nursewell</a>
+    </header>
+
+    <main>
+        <h2 id="formTitle">Sign in or register to your account</h2>
+        <form id="authForm">
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <label><input type="checkbox" id="showPassword"> Show Password</label>
+            <button type="submit" id="submitBtn">Submit</button>
+        </form>
+        <p id="errorMsg" style="color:red;"></p>
+    </main>
+
+    <footer>
+        <p>Contact: <a href="mailto:info@nursewell.co.uk">info@nursewell.co.uk</a> | 📞 07311 947424</p>
+        <p>
+            <a href="#">Facebook</a> | <a href="#">X</a> | <a href="#">TikTok</a> | <a href="#">WhatsApp</a>
+        </p>
+        <p>© 2025 Nursewell. All rights reserved.</p>
+        <p><a href="/terms">Terms</a> | <a href="/privacy">Privacy Policy</a></p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('showPassword').addEventListener('change', function() {
+            document.getElementById('password').type = this.checked ? 'text' : 'password';
+        });
+    </script>
+</body>
+</html>

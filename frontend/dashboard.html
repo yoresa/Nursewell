@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nursewell Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <a href="/" class="logo" onclick="return goHome()">Nursewell</a>
+      <nav>
+        <ul>
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="jobs.html">Jobs</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="timesheets.html">Timesheets</a></li>
+          <li><a href="invoices.html">Invoices</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header>
+        <h1>Welcome, <span id="userName">User</span></h1>
+        <span id="userRole"></span>
+      </header>
+      <section class="widgets">
+        <div class="widget">
+          <h3>Upcoming Jobs</h3>
+          <ul id="upcomingJobs"></ul>
+        </div>
+        <div class="widget">
+          <h3>Timesheets Pending Approval</h3>
+          <ul id="pendingTimesheets"></ul>
+        </div>
+        <div class="widget">
+          <h3>Notifications</h3>
+          <ul id="notifications"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

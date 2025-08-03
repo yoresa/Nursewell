@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nursewell - Staff Profile</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo" onclick="return goHome()">Nursewell</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Complete Your Profile</h1>
+    <form id="profileForm">
+      <label>Full Name</label>
+      <input type="text" id="fullName" required>
+
+      <label>Specialty</label>
+      <select id="specialty" required>
+        <option value="carer">Carer</option>
+        <option value="nurse">Nurse</option>
+        <option value="support">Support Worker</option>
+      </select>
+
+      <label>Upload Profile Photo</label>
+      <input type="file" id="profilePhoto" accept="image/*">
+
+      <label>Upload Work Permit</label>
+      <input type="file" id="workPermit" accept="application/pdf,image/*">
+
+      <label>Upload Training Certificates</label>
+      <input type="file" id="trainingFiles" multiple>
+
+      <label>Upload CV</label>
+      <input type="file" id="cvFile" accept="application/pdf">
+
+      <label>Reference Contacts (Name & Email)</label>
+      <textarea id="references"></textarea>
+
+      <button type="submit">Save Profile</button>
+    </form>
+  </main>
+</body>
+</html>

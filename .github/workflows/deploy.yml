@@ -1,0 +1,62 @@
+name: Nursewell Multi-Env CI/CD with Rollback
+
+on:
+  push:
+    branches:
+      - main
+      - staging
+      - dev
+
+env:
+  AWS_REGION: eu-west-2
+
+jobs:
+  deploy:
+    runs-on: windows-latest
+
+    env:
+      ENVIRONMENT: ${{ github.ref_name == 'main' && 'prod' || github.ref_name == 'staging' && 'staging' || 'dev' }}
+
+    steps:
+      # 1. Checkout repository
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      # 2. Setup Node.js for Lambda packaging (if needed)
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      # 3. Setup AWS CLI
+      - name: Configure AWS
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # 4. Setup Terraform
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.7.0
+
+      # 5. Run Safe Deployment
+      - name: Run Safe Deployment
+        shell: pwsh
+        run: |
+          cd C:\Nursewell\scripts
+          try {
+            .\deploy.ps1
+          } catch {
+            Write-Host "❌ Deployment failed, running rollback..."
+            .\rollback.ps1
+          }
+
+      # 6. Upload Terraform state backup as an artifact
+      - name: Upload Terraform State Backup
+        uses: actions/upload-artifact@v3
+        with:
+          name: terraform-state-backup
+          path: C:\Nursewell\terraform\state-backups\
